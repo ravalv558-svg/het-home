@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>HET Home — Your space on the web</title>
+<style>
+:root{--bg:#080d1b;--panel:rgba(19,28,49,.68);--line:rgba(180,201,255,.13);--text:#f4f7ff;--muted:#a3aec7;--accent:#8baaff;--accent2:#b79cff;--shadow:0 24px 80px #0008}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 15% 10%,#233b70 0,transparent 34%),radial-gradient(ellipse at 85% 25%,#39285f 0,transparent 30%),linear-gradient(145deg,#070b16,#0b1428 58%,#101329);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(#dbe5ff 0.7px,transparent .7px);background-size:25px 25px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto;padding:34px 0 28px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.4px;font-size:18px}.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#9fc2ff,#8f7bff);color:#10172b;font-size:19px;box-shadow:0 8px 30px #829cff55}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#ffffff0b;color:var(--muted);border-radius:999px;padding:9px 14px;font-size:12px;backdrop-filter:blur(15px)}
+.hero{text-align:center;padding:90px 0 48px}.eyebrow{color:#aebfff;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}.clock{font-size:clamp(54px,10vw,92px);font-weight:650;letter-spacing:-5px;line-height:1.05;margin:14px 0 8px;text-shadow:0 8px 50px #8caaff35}.date{color:var(--muted);font-size:15px}.greeting{font-size:clamp(23px,4vw,32px);font-weight:600;margin:32px 0 9px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:14px;margin:0 0 27px}
+.search{width:min(650px,100%);margin:auto;display:flex;align-items:center;gap:12px;padding:8px 9px 8px 19px;border:1px solid #b4caff2a;border-radius:19px;background:rgba(255,255,255,.09);box-shadow:0 18px 60px #0005,inset 0 1px #ffffff12;backdrop-filter:blur(22px);transition:.25s}.search:focus-within{border-color:#9bb7ff9c;box-shadow:0 0 0 4px #8daaff18,0 18px 60px #0005}.search svg{width:20px;height:20px;stroke:#b9c8eb;flex:none}.search input{background:transparent;border:0;outline:0;color:white;min-width:0;flex:1;font-size:15px;padding:12px 0}.search input::placeholder{color:#aab5ce}.search button{border:0;border-radius:13px;background:linear-gradient(135deg,#a9c5ff,#a99aff);color:#11182b;font-weight:750;padding:13px 19px;cursor:pointer;transition:.2s}.search button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 15px}.sectionhead h2{font-size:14px;letter-spacing:.3px;margin:0}.sectionhead span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}.shortcut{min-height:112px;border:1px solid var(--line);border-radius:20px;background:var(--panel);backdrop-filter:blur(18px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-decoration:none;color:var(--text);transition:transform .22s,border-color .22s,background .22s;box-shadow:0 12px 35px #0002}.shortcut:hover{transform:translateY(-5px);border-color:#a8beff65;background:#ffffff12}.appicon{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;font-weight:800;font-size:17px;color:white;box-shadow:inset 0 1px #ffffff44}.shortcut span:last-child{font-size:12px;color:#d7def1}.google{background:linear-gradient(135deg,#4285f4,#34a853)}.youtube{background:linear-gradient(135deg,#ff4b55,#bd1730)}.maps{background:linear-gradient(135deg,#36b77a,#3686e9)}.gmail{background:linear-gradient(135deg,#f6a34a,#dc5366)}.drive{background:linear-gradient(135deg,#36b987,#4285f4)}.chat{background:linear-gradient(135deg,#887bff,#b18dff)}.bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:34px;color:#8491ad;font-size:11px}.bottom strong{color:#b8c6e9;font-weight:650}.settings{border:1px solid var(--line);background:#ffffff0b;color:#c5d0e8;border-radius:12px;padding:8px 11px;cursor:pointer;font-size:12px}.settings:hover{background:#ffffff16}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#202b45;border:1px solid var(--line);padding:11px 16px;border-radius:13px;color:#eaf0ff;font-size:13px;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.wrap{padding-top:22px}.hero{padding:76px 0 38px}.grid{grid-template-columns:repeat(3,1fr);gap:10px}.shortcut{min-height:102px}.bottom{flex-direction:column}.pill{display:none}}
+@media(max-width:380px){.search{gap:8px;padding-left:13px}.search button{padding:12px}.clock{letter-spacing:-3px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">H</div><span>HET <span style="font-weight:450;color:#aebbd8">HOME</span></span></div>
+    <div class="topright"><div class="pill">✦ &nbsp; Your personal launchpad</div></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">A fresh start to every search</div>
+      <div class="clock" id="clock">09:41</div>
+      <div class="date" id="date">Monday, January 1</div>
+      <div class="greeting" id="greeting">Good evening.</div>
+      <p class="sub">What would you like to explore today?</p>
+      <form class="search" id="searchForm">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg>
+        <input id="query" type="search" placeholder="Search Google or enter a website..." autocomplete="off" aria-label="Search Google or enter a website">
+        <button type="submit">Search ↗</button>
+      </form>
+    </section>
+    <section>
+      <div class="sectionhead"><h2>QUICK ACCESS</h2><span>Your favourite places, one tap away</span></div>
+      <div class="grid">
+        <a class="shortcut" href="https://www.google.com"><span class="appicon google">G</span><span>Google</span></a>
+        <a class="shortcut" href="https://www.youtube.com"><span class="appicon youtube">▶</span><span>YouTube</span></a>
+        <a class="shortcut" href="https://mail.google.com"><span class="appicon gmail">M</span><span>Gmail</span></a>
+        <a class="shortcut" href="https://maps.google.com"><span class="appicon maps">⌖</span><span>Maps</span></a>
+        <a class="shortcut" href="https://drive.google.com"><span class="appicon drive">▲</span><span>Drive</span></a>
+        <a class="shortcut" href="https://chatgpt.com"><span class="appicon chat">✦</span><span>ChatGPT</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="bottom"><span>Made for your everyday browsing · <strong>HET HOME</strong></span><button class="settings" id="themeBtn" type="button">◐ &nbsp; Change greeting</button></footer>
+</div>
+<div class="toast" id="toast">Have a great day!</div>
+<script>
+const clock=document.getElementById('clock'), dateEl=document.getElementById('date'), greeting=document.getElementById('greeting');
+function tick(){const d=new Date();clock.textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:true});dateEl.textContent=d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric',year:'numeric'});const h=d.getHours();greeting.textContent=h<12?'Good morning.':h<18?'Good afternoon.':'Good evening.'}
+tick();setInterval(tick,1000);
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('query').value.trim();if(!q)return;const looksLikeUrl=/^(https?:\/\/)|^([\w-]+\.)+[a-z]{2,}(\/.*)?$/i.test(q);location.href=looksLikeUrl?(q.startsWith('http')?q:'https://'+q):'https://www.google.com/search?q='+encodeURIComponent(q)});
+document.getElementById('themeBtn').addEventListener('click',()=>{const messages=['Make today count.','One search at a time.','Your next idea starts here.','Welcome back.'];greeting.textContent=messages[Math.floor(Math.random()*messages.length)];const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)});
+</script>
+</body>
+</html>
